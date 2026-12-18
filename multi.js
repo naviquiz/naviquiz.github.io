@@ -174,7 +174,7 @@ window.Multi = (() => {
   }
   function msgQuestion() {
     const q = partie.questions[partie.i];
-    return { t: 'q', i: partie.i, n: partie.questions.length, enonce: q.enonce, opts: q.opts, theme: q.theme, duree: DUREE, reste: Math.max(1, DUREE - (Date.now() - partie.debut) / 1000) };
+    return { t: 'q', i: partie.i, n: partie.questions.length, enonce: q.enonce, opts: q.opts, theme: q.theme, duree: DUREE, total: joueurs.size, repondu: [...joueurs.values()].filter(j => j.rep != null).length, reste: Math.max(1, DUREE - (Date.now() - partie.debut) / 1000) };
   }
   function suivante() {
     partie.i++; partie.revele = false; partie.debut = Date.now();
@@ -258,8 +258,9 @@ window.Multi = (() => {
     const debut = Date.now() - (m.duree - (m.reste || m.duree)) * 1000;
     qCourante.debut = debut;
     zone(`
-      <div class="compte"><span>Question ${m.i + 1} / ${m.n}</span><span id="mRep"></span></div>
+      <div class="compte"><span>Question ${m.i + 1} / ${m.n}</span></div>
       <div class="m-chrono"><div id="mBarre"></div></div>
+      <div class="m-rep" id="mRep"></div>
       <p class="source">${esc(m.theme || '')}</p>
       <h2 class="enonce">${esc(m.enonce)}</h2>
       <div class="opts">${m.opts.map((o, k) => `<button class="opt" data-mi="${k}"><span class="pastille">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>
@@ -271,6 +272,7 @@ window.Multi = (() => {
       if (r <= 0) { clearInterval(chrono); document.querySelectorAll('#mZone .opt').forEach(x => x.disabled = true); }
     };
     tic(); chrono = setInterval(tic, 100);
+    majCompteur(m.repondu || 0, m.total || 1);
     scrollTo(0, 0);
   }
   function choisir(k) {
@@ -283,7 +285,12 @@ window.Multi = (() => {
     if (hote) { const j = joueurs.get('hote'); if (j && j.rep == null && partie && !partie.revele) { j.rep = { choix: k, ms }; verifierTous(); } }
     else envoyer(connHote, { t: 'rep', i: qCourante.i, choix: k, ms });
   }
-  function majCompteur(nb, total) { const e = $('mRep'); if (e) e.textContent = `${nb}/${total} ont répondu`; }
+  function majCompteur(nb, total) {
+    const e = $('mRep'); if (!e) return;
+    const points = Array.from({ length: Math.min(total, 12) }, (_, k) => `<i class="${k < nb ? 'ok' : ''}"></i>`).join('');
+    e.innerHTML = `<b>${nb}</b><span>/ ${total}</span><em>${nb > 1 ? 'ont répondu' : 'a répondu'}</em><span class="m-points">${points}</span>`;
+    e.classList.toggle('complet', nb >= total);
+  }
   function afficherRevelation(r) {
     clearInterval(chrono);
     const b = $('mBarre'); if (b) b.style.width = '0%';
@@ -321,7 +328,7 @@ window.Multi = (() => {
     else if (t.id === 'mCreer') creer();
     else if (t.id === 'mRejoindre') rejoindre();
     else if (t.id === 'mLancer') lancer();
-    else if (t.id === 'mSuivante') { partie.i === partie.questions.length - 1 ? terminer() : suivante(); }
+    else if (t.id === 'mSuivante') { if (!partie || !partie.revele) return; partie.i === partie.questions.length - 1 ? terminer() : suivante(); }
     else if (t.id === 'mRejouer') { partie = null; salon(); }
     else if (t.id === 'mPartager') {
       const url = lien(code);

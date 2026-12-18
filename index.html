@@ -57,6 +57,10 @@ body.en-quiz .source{margin-top:0}
 .m-joueurs{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
 .m-joueurs li{background:color-mix(in srgb,var(--flash) 30%,var(--card));border-radius:20px;padding:6px 12px;font-weight:600;animation:pop .3s}
 .m-joueurs small{font-weight:400;color:var(--mute)}
+.m-rep{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--flash) 18%,var(--card));border:2px solid color-mix(in srgb,var(--flash) 60%,var(--line))}
+.m-rep b{font-size:34px;line-height:1;font-weight:800}.m-rep>span:not(.m-points){font-size:22px;font-weight:700}.m-rep em{font-style:normal;font-size:17px;color:var(--mute);margin-right:auto}
+.m-points{display:flex;gap:5px;align-self:center}.m-points i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);transition:background .2s}.m-points i.ok{background:#19b36b;border-color:#19b36b;animation:pop .3s}
+.m-rep.complet{background:color-mix(in srgb,#19b36b 18%,var(--card));border-color:#19b36b}
 .m-chrono{height:10px;background:var(--sea2);border-radius:5px;overflow:hidden;margin-bottom:10px}
 .m-chrono div{height:100%;width:100%;background:#19b36b;transition:width .1s linear}
 .m-chrono div.urgent{background:#e5245e}
