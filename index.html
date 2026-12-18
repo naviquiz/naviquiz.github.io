@@ -36,6 +36,37 @@ body.en-quiz .retour{flex:none;padding:6px 10px;min-height:36px;font-size:14px}
 body.en-quiz .compte{margin-bottom:10px}
 body.en-quiz .source{margin-top:0}
 </style>
+<style>
+#multi{padding:10px 0 40px;display:none;--c:#e5245e}
+#multi .retour{text-decoration:none;display:inline-flex;align-items:center}
+.m-carte{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px}
+.m-carte h2{font-size:24px;margin:0 0 8px}.m-carte h3{font-size:19px;margin:0 0 10px}
+.m-aide{color:var(--mute);font-size:15px;margin:8px 0}
+.m-label{display:block;font-weight:600;margin:12px 0 6px;font-size:15px}
+.m-input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg,#fff);color:var(--ink)}
+.m-input.m-err{border-color:var(--red)}
+.m-choix-ligne{display:flex;gap:8px;flex-wrap:wrap}
+.m-choix{flex:1;min-height:44px;border:2px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:600;padding:8px}
+.m-choix.actif{background:var(--flash);border-color:#c99500;color:var(--flash-ink)}
+.m-rejoindre{display:flex;gap:8px}.m-rejoindre .m-input{flex:1}
+.m-code-input{text-transform:uppercase;letter-spacing:.3em;font-weight:700;text-align:center}
+.m-salon{text-align:center}
+.m-code{font-size:56px;font-weight:800;letter-spacing:.18em;color:var(--sea)}
+.m-qr{width:200px;max-width:70%;margin:8px auto;background:#fff;padding:6px;border-radius:8px}.m-qr svg{display:block;width:100%;height:auto}
+.m-salon .actions{justify-content:center}
+.m-joueurs{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.m-joueurs li{background:color-mix(in srgb,var(--flash) 30%,var(--card));border-radius:20px;padding:6px 12px;font-weight:600;animation:pop .3s}
+.m-joueurs small{font-weight:400;color:var(--mute)}
+.m-chrono{height:10px;background:var(--sea2);border-radius:5px;overflow:hidden;margin-bottom:10px}
+.m-chrono div{height:100%;width:100%;background:#19b36b;transition:width .1s linear}
+.m-chrono div.urgent{background:#e5245e}
+#mZone .opt.m-choisi{border-color:var(--flash);background:color-mix(in srgb,var(--flash) 22%,var(--card))}
+.m-score{margin-top:14px}.m-score p{margin:0 0 8px}
+.m-classement{list-style:none;padding:0;margin:0}
+.m-classement li{display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid var(--line)}
+.m-final li{font-size:20px;padding:12px 4px}.m-final li:first-child{font-weight:800}
+.multi-carte{background:linear-gradient(135deg,#e5245e,#ff8a1f)!important}
+</style>
 </head>
 <body>
 
@@ -184,6 +215,7 @@ header h1 a{background:linear-gradient(90deg,#fff 0%,#fff 40%,#ffd75e 50%,#fff 6
   <div class="haut"><h2 id="qTitre"></h2><button class="retour" id="qRetour">← Séries</button></div>
   <div id="qZone"></div>
 </section>
+<section id="multi"><div class="haut"><h2 style="--c:#e5245e">Jouer à plusieurs</h2><a class="retour" href="#" id="mRetour">← Accueil</a></div><div id="mZone"></div></section>
 </main>
 
 <style>
@@ -210,6 +242,7 @@ header h1 a{background:linear-gradient(90deg,#fff 0%,#fff 40%,#ffd75e 50%,#fff 6
 <script src="data9.js"></script>
 <script src="data10.js"></script>
 <script src="data11.js"></script>
+<script src="multi.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -244,7 +277,9 @@ function accueil(n0) {
   $('grille').innerHTML = `
     <nav class="niveaux" aria-label="Niveau">${NIVEAUX.map(x => `<a href="#${x.id}" class="${x.id === n0 ? 'actif' : ''}" ${x.id === n0 ? 'aria-current="page"' : ''}>${x.nom}</a>`).join('')}</nav>
     <div class="entrainement"><div><h2>Entraînement au hasard</h2><p>Niveau ${esc(NIVEAUX.find(x => x.id === n0).nom.toLowerCase())} : ${dansNiveau.length} séries, ${nbQ} questions.</p></div>
-    <div class="actions"><a class="btn" href="#melange-20-${n0}">20 questions</a>${nbQ >= 40 ? `<a class="btn" href="#melange-40-${n0}">40 questions</a>` : ''}</div></div>` +
+    <div class="actions"><a class="btn" href="#melange-20-${n0}">20 questions</a>${nbQ >= 40 ? `<a class="btn" href="#melange-40-${n0}">40 questions</a>` : ''}</div></div>
+    <div class="entrainement multi-carte"><div><h2>Partie à plusieurs</h2><p>Chacun répond sur son téléphone, classement en direct.</p></div>
+    <div class="actions"><a class="btn" href="#multi">Jouer à plusieurs</a></div></div>` +
     groupes.filter(g => g.series.length).map(g => {
       const i = THEMES.findIndex(t => t.nom === g.nom);
       const c = couleurTheme(i);
@@ -369,6 +404,9 @@ function tirage(series, n, titre, id) {
 }
 function route() {
   const h = location.hash.slice(1);
+  if (/^(multi$|rejoindre-)/.test(h)) { $('accueil').style.display = 'none'; $('quiz').style.display = 'none'; document.body.classList.add('en-quiz');
+    return Multi.ouvrir(h, { SERIES, THEMES, NIVEAUX, niv, melange }); }
+  Multi.fermer();
   const s = SERIES.find(x => x.id === h);
   if (s) { niveauCourant = niv(s); return demarrer(s); }
   const nomNiv = id => NIVEAUX.find(x => x.id === id).nom.toLowerCase();
