@@ -310,7 +310,6 @@ document.addEventListener('keydown', e => {
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function effetReponse(juste, i) {
   const b = document.querySelectorAll('.opt')[i];
-  if (navigator.vibrate) navigator.vibrate(juste ? 15 : [40, 40, 40]);
   if (juste && b && !calme) { const s = document.createElement('span'); s.className = 'plus1'; s.textContent = '+1'; b.appendChild(s); setTimeout(() => s.remove(), 1000); }
   const p = document.querySelector('.prog div'); if (p) p.style.width = ((idx + 1) / ordre.length * 100) + '%';
 }
