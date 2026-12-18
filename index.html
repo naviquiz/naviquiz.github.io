@@ -41,16 +41,16 @@ header svg{position:absolute;right:-20px;bottom:-6px;width:min(46vw,380px);heigh
     <p id="intro">Huit séries de questions de niveau intermédiaire à avancé pour préparer la croisière en autonomie.</p>
   </div>
   <svg viewBox="0 0 380 160" aria-hidden="true">
-    <path d="M0 130 Q40 118 80 130 T160 130 T240 130 T320 130 T400 130 V160 H0Z" fill="#0b3c4b"/>
-    <path d="M0 142 Q40 132 80 142 T160 142 T240 142 T320 142 T400 142 V160 H0Z" fill="#093341"/>
-    <g transform="translate(300 34)">
+    <g class="vague v1"><path d="M-80 130 Q-40 118 0 130 T80 130 T160 130 T240 130 T320 130 T400 130 T480 130 V160 H-80Z" fill="#0b3c4b"/></g>
+    <g class="bouee"><g transform="translate(300 34)">
       <polygon points="-8,-30 8,-30 0,-44" fill="#111"/><polygon points="-8,-14 8,-14 0,-28" fill="#111"/>
       <rect x="-3" y="-14" width="6" height="12" fill="#111"/>
       <path d="M-16 -2 H16 L14 18 H-14Z" fill="#111"/><path d="M-14 18 H14 L12 40 H-12Z" fill="#f4c430"/>
       <path d="M-24 40 H24 L18 92 H-18Z" fill="#f4c430"/>
-    </g>
-    <circle cx="190" cy="40" r="5" fill="#d62839"/><circle cx="206" cy="40" r="5" fill="#1d8f52"/>
-    <path d="M150 128 L190 52 L190 128Z" fill="#e6f1f4"/><path d="M194 60 L224 124 H194Z" fill="#cfe0e5"/><path d="M140 128 H232 L222 140 H150Z" fill="#e6f1f4"/>
+    </g></g>
+    <g class="voilier"><circle class="feu r" cx="190" cy="40" r="5" fill="#d62839"/><circle class="feu v" cx="206" cy="40" r="5" fill="#1d8f52"/>
+    <path d="M150 128 L190 52 L190 128Z" fill="#e6f1f4"/><path d="M194 60 L224 124 H194Z" fill="#cfe0e5"/><path d="M140 128 H232 L222 140 H150Z" fill="#e6f1f4"/></g>
+    <g class="vague v2"><path d="M-80 142 Q-40 132 0 142 T80 142 T160 142 T240 142 T320 142 T400 142 T480 142 V160 H-80Z" fill="#093341"/></g>
   </svg>
 </header>
 
@@ -85,6 +85,55 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 :root[data-theme=dark] .mix{color:color-mix(in srgb,var(--c) 70%,#fff)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mix{color:color-mix(in srgb,var(--c) 70%,#fff)}}
 .source{margin:0 0 6px;color:var(--mute);font-size:14px}
+</style>
+<style>
+/* ===== Animations ===== */
+@keyframes houle{from{transform:translateX(0)}to{transform:translateX(80px)}}
+@keyframes tangage{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(3px)}}
+@keyframes clignote{0%,60%,100%{opacity:1}70%,90%{opacity:.15}}
+@keyframes monte{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes glisse{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(29,143,82,.55)}100%{box-shadow:0 0 0 16px rgba(29,143,82,0)}}
+@keyframes tremble{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes envol{0%{opacity:0;transform:translate(-50%,0) scale(.6)}20%{opacity:1;transform:translate(-50%,-12px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-70px) scale(1)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+@keyframes brille{from{background-position:0 0}to{background-position:200% 0}}
+header svg .vague{animation:houle 6s linear infinite}
+header svg .v2{animation-duration:4s;animation-direction:reverse}
+header svg .bouee,header svg .voilier{transform-box:fill-box;transform-origin:50% 100%;animation:tangage 3.4s ease-in-out infinite}
+header svg .voilier{animation-duration:4.2s;animation-delay:-1s}
+header svg .feu{animation:clignote 2.4s infinite}header svg .feu.v{animation-delay:1.2s}
+header h1 a{background:linear-gradient(90deg,#fff 0%,#fff 40%,#ffd75e 50%,#fff 60%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brille 6s linear infinite}
+.serie,.theme,.entrainement,.niveaux{animation:monte .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(min(var(--d,0),12) * 35ms)}
+.serie{transition:transform .2s,box-shadow .2s,border-color .2s}
+.serie:hover{transform:translateY(-4px)}
+.serie:active{transform:scale(.98)}
+.serie .jauge{height:6px;border-radius:3px;background:color-mix(in srgb,var(--c) 15%,var(--sea2));overflow:hidden}
+.serie .jauge i{display:block;height:100%;width:var(--p);background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff));border-radius:3px;transform-origin:left;animation:remplit .9s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes remplit{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.niveaux a,.btn,.opt,.mix{transition:transform .15s,box-shadow .2s,background .2s,border-color .2s}
+.niveaux a:hover,.btn:hover{transform:translateY(-2px)}
+.q-anim{animation:glisse .35s cubic-bezier(.2,.8,.2,1) both}
+.opts .opt{animation:monte .35s cubic-bezier(.2,.8,.2,1) both}
+.opts .opt:nth-child(2){animation-delay:50ms}.opts .opt:nth-child(3){animation-delay:100ms}.opts .opt:nth-child(4){animation-delay:150ms}
+.opt:hover:not(:disabled){transform:translateX(4px)}
+.opt.bon{animation:pulse .8s ease-out}
+.opt.faux{animation:tremble .45s}
+.opt.bon .pastille,.opt.faux .pastille{animation:pop .35s}
+.expli{animation:monte .35s both}
+.prog{height:10px;border-radius:5px;position:relative}
+.prog div{background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 50%,#fff),var(--c));background-size:200% 100%;animation:brille 2.5s linear infinite;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.plus1{position:absolute;left:50%;top:-6px;font:700 22px "Barlow Semi Condensed",sans-serif;color:var(--green);pointer-events:none;animation:envol .9s ease-out forwards}
+.opt{position:relative}
+.serie-ok{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#d97706}
+.serie-ok b{display:inline-block;animation:pop .35s}
+.anneau{--v:0;width:180px;height:180px;margin:auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sc) calc(var(--v)*1%),var(--sea2) 0);transition:--v 1s}
+.anneau>div{width:142px;height:142px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;box-shadow:inset 0 2px 8px rgba(0,0,0,.08)}
+.anneau b{display:block;font:700 38px/1 "Barlow Semi Condensed",sans-serif;color:var(--sc)}
+.anneau span{color:var(--mute);font-weight:600}
+.res .score{background:none;padding:0}
+#confettis{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){header svg *,header h1 a{animation:none!important}}
 </style>
 <main class="wrap">
 <section id="accueil">
@@ -167,10 +216,10 @@ function accueil(n0) {
   const best = lire('quizNavBest') || {};
   let n = 0;
   const carte = s => { n++; return `
-    <button class="serie" data-id="${s.id}" style="--c:${couleurSerie(s)}">
+    <button class="serie" data-id="${s.id}" style="--c:${couleurSerie(s)};--d:${n}">
       <span class="bande"><span class="num">${n}</span><h3>${esc(s.titre)}</h3></span>
       <span class="corps"><span class="desc">${esc(s.desc)}</span>
-      <span class="meta"><span>${s.q.length} questions · #${s.id}</span>${best[s.id] != null ? `<span class="best">Meilleur : ${best[s.id]}/${s.q.length}</span>` : ''}</span></span>
+      <span class="jauge"><i style="--p:${best[s.id] != null ? Math.round(best[s.id] / s.q.length * 100) : 0}%"></i></span><span class="meta"><span>${s.q.length} questions · #${s.id}</span>${best[s.id] != null ? `<span class="best">Meilleur : ${best[s.id]}/${s.q.length}</span>` : ''}</span></span>
     </button>`; };
   const ranges = new Set(THEMES.flatMap(t => t.ids));
   const groupes = THEMES.map(t => ({nom: t.nom, series: t.ids.map(id => SERIES.find(s => s.id === id)).filter(s => s && niv(s) === n0)}));
@@ -193,10 +242,10 @@ function accueil(n0) {
 const COULEURS = ['#1e88e5','#00a6a6','#7c4dff','#e53935','#fb8c00','#d81b60','#43a047','#3949ab','#e09100','#8d6e63','#546e7a'];
 const couleurTheme = i => i > -1 ? COULEURS[i % COULEURS.length] : '#0e4a5c';
 const couleurSerie = s => couleurTheme(THEMES.findIndex(t => t.ids.includes(s.id)));
-let S = null, ordre = [], idx = 0, ok = 0, fautes = [], opts = [];
+let S = null, ordre = [], idx = 0, ok = 0, fautes = [], opts = [], suite = 0;
 
 function demarrer(serie, liste) {
-  S = serie; ordre = melange(liste || serie.q.map((_, i) => i)); idx = 0; ok = 0; fautes = [];
+  S = serie; ordre = melange(liste || serie.q.map((_, i) => i)); idx = 0; ok = 0; fautes = []; suite = 0;
   $('qTitre').textContent = serie.titre;
   const mx = /^mix-(\d+)/.exec(serie.id || '');
   $('quiz').style.setProperty('--c', mx ? couleurTheme(+mx[1] - 1) : serie.virtuel ? '#ff8a1f' : couleurSerie(serie));
@@ -210,16 +259,17 @@ function question() {
   opts = melange([q[1], ...q[2]]);
   $('qZone').innerHTML = `
     <div class="prog"><div style="width:${idx / ordre.length * 100}%"></div></div>
-    <div class="compte"><span>Question ${idx + 1} / ${ordre.length}</span><span>${ok} bonne${ok > 1 ? 's' : ''} réponse${ok > 1 ? 's' : ''}</span></div>
-    ${source}<p class="enonce">${esc(q[0])}</p>
+    <div class="compte"><span>Question ${idx + 1} / ${ordre.length}</span><span>${suite >= 2 ? `<span class="serie-ok">⚡ <b>${suite}</b> d'affilée</span> · ` : ''}${ok} bonne${ok > 1 ? 's' : ''} réponse${ok > 1 ? 's' : ''}</span></div>
+    <div class="q-anim">${source}<p class="enonce">${esc(q[0])}</p>
     <div class="opts">${opts.map((o, i) => `<button class="opt" data-i="${i}"><span class="pastille">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
-    <div id="suite"></div>`;
+    <div id="suite"></div></div>`;
 }
 
 function repondre(i) {
   const q = S.q[ordre[idx]], juste = opts[i] === q[1];
   document.querySelectorAll('.opt').forEach((b, k) => { b.disabled = true; if (opts[k] === q[1]) b.classList.add('bon'); else if (k === i) b.classList.add('faux'); });
-  if (juste) ok++; else fautes.push({ q: ordre[idx], choix: opts[i] });
+  if (juste) { ok++; suite++; } else { fautes.push({ q: ordre[idx], choix: opts[i] }); suite = 0; }
+  effetReponse(juste, i);
   const dernier = idx === ordre.length - 1;
   $('suite').innerHTML = `<div class="expli"><b>${juste ? 'Bonne réponse.' : 'Pas tout à fait.'}</b>${esc(q[3])}</div>
     <div class="actions"><button class="btn" id="suivant">${dernier ? 'Voir le résultat' : 'Question suivante →'}</button></div>`;
@@ -232,10 +282,11 @@ function resultat() {
   const pct = Math.round(ok / n * 100);
   const mot = pct >= 90 ? 'Prêt à larguer les amarres.' : pct >= 70 ? 'Solide, quelques points à revoir.' : pct >= 50 ? 'Bonne base, à retravailler.' : 'À reprendre avec le Cours sous la main.';
   $('qZone').innerHTML = `
-    <div class="res"><div class="score" style="--sc:${pct >= 80 ? '#1d8f52' : pct >= 50 ? '#ff8a1f' : '#d62839'}"><b>${ok}/${n}</b>${pct} %</div><div><h2 style="font-size:26px">${mot}</h2>
+    <div class="res"><div class="score" style="--sc:${pct >= 80 ? '#1d8f52' : pct >= 50 ? '#ff8a1f' : '#d62839'}"><div class="anneau" id="anneau"><div><b id="cpt">0/${n}</b><span id="cptp">0 %</span></div></div></div><div><h2 style="font-size:26px">${mot}</h2>
     <div class="actions"><button class="btn" id="rejouer">Recommencer la série</button>${fautes.length ? `<button class="btn sec" id="revoir">Refaire mes ${fautes.length} erreur${fautes.length > 1 ? 's' : ''}</button>` : ''}<button class="btn sec" id="autre">Autre série</button></div></div></div>
     ${fautes.length ? `<h3 style="font-size:22px">À revoir</h3><div class="erreurs">${fautes.map(f => { const q = S.q[f.q]; return `<div class="err"><p><b>${esc(q[0])}</b></p><p class="x">${esc(f.choix)}</p><p class="v">${esc(q[1])}</p><p class="e">${esc(q[3])}</p></div>`; }).join('')}</div>` : ''}`;
   scrollTo(0, 0);
+  animeScore(ok, n, pct);
 }
 
 document.addEventListener('click', e => {
@@ -253,6 +304,36 @@ document.addEventListener('keydown', e => {
   const b = document.querySelectorAll('.opt:not(:disabled)');
   if (k > -1 && b.length) repondre(k % 4);
 });
+
+
+// ===== Effets =====
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function effetReponse(juste, i) {
+  const b = document.querySelectorAll('.opt')[i];
+  if (navigator.vibrate) navigator.vibrate(juste ? 15 : [40, 40, 40]);
+  if (juste && b && !calme) { const s = document.createElement('span'); s.className = 'plus1'; s.textContent = '+1'; b.appendChild(s); setTimeout(() => s.remove(), 1000); }
+  const p = document.querySelector('.prog div'); if (p) p.style.width = ((idx + 1) / ordre.length * 100) + '%';
+}
+function animeScore(ok, n, pct) {
+  const a = $('anneau'), c = $('cpt'), cp = $('cptp'); if (!a) return;
+  const t0 = performance.now(), d = calme ? 1 : 1100;
+  const pas = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
+    a.style.setProperty('--v', (pct * e).toFixed(1)); c.textContent = Math.round(ok * e) + '/' + n; cp.textContent = Math.round(pct * e) + ' %';
+    if (k < 1) requestAnimationFrame(pas); };
+  requestAnimationFrame(pas);
+  if (pct >= 80 && !calme) setTimeout(confettis, 700);
+}
+function confettis() {
+  const cv = document.createElement('canvas'); cv.id = 'confettis'; document.body.appendChild(cv);
+  const x = cv.getContext('2d'), W = cv.width = innerWidth * devicePixelRatio, H = cv.height = innerHeight * devicePixelRatio;
+  const coul = ['#ffc61a', '#1e88e5', '#e53935', '#43a047', '#7c4dff', '#ff8a1f', '#00a6a6'];
+  const P = Array.from({ length: 140 }, () => ({ x: W / 2 + (Math.random() - .5) * W * .3, y: H * .35, vx: (Math.random() - .5) * 18 * devicePixelRatio, vy: (-Math.random() * 16 - 6) * devicePixelRatio, r: Math.random() * 6 + 4, a: Math.random() * 6, va: (Math.random() - .5) * .3, c: coul[Math.random() * coul.length | 0] }));
+  const t0 = performance.now();
+  const f = t => { x.clearRect(0, 0, W, H); for (const p of P) { p.vy += .45 * devicePixelRatio; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r, -p.r / 2, p.r * 2 * devicePixelRatio / 1.5, p.r * devicePixelRatio / 1.5); x.restore(); }
+    if (t - t0 < 3200) requestAnimationFrame(f); else cv.remove(); };
+  requestAnimationFrame(f);
+}
 
 // Série virtuelle : questions tirées au hasard dans plusieurs séries
 function tirage(series, n, titre, id) {
