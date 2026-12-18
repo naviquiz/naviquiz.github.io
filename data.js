@@ -37,7 +37,7 @@ const SERIES = [
 ["Les coefficients de l'annuaire du SHOM sont ceux de :","Brest, valables sur les côtes semi-diurnes",["Chaque port, calculés séparément","Saint-Malo, port de plus grand marnage","Le Havre, port de référence de la Manche"],"Notion française imaginée par Laplace."],
 ["Le « revif » désigne :","La phase où le marnage augmente",["La phase où le marnage diminue","Le début du flot","L'étale de pleine mer"],"Revif vers les vives-eaux ; déchet vers les mortes-eaux."],
 ["D'un jour sur l'autre, les heures de PM se décalent d'environ :","50 minutes",["12 minutes","25 minutes","1 h 30"],"Le jour lunaire dure environ 24 h 50."],
-["Pression 993 hPa : effet sur la hauteur d'eau calculée ?","Environ 20 cm de plus",["Environ 20 cm de moins","Environ 2 cm de plus","Aucun"],"1 hPa ≈ 1 cm, en sens inverse de la pression."],
+["Pression 993 hPa : effet sur la hauteur d'eau calculée ?","Environ 20 cm de plus",["Environ 20 cm de moins","Environ 2 cm de plus","Aucun effet sur la hauteur"],"1 hPa ≈ 1 cm, en sens inverse de la pression."],
 ["Pied de pilote recommandé par les Glénans :","Rarement sous 1 m, jamais sous 50 cm",["Jamais sous 10 cm, quel que soit le fond","Toujours 3 m, par tous les temps","Égal au tirant d'eau du bateau"],"Houle, pression, vent et incertitude des relevés imposent cette marge."],
 ["Port rattaché : PM −5 min en VE, −10 min en ME. Pour un coef 70 :","−7 à −8 min",["−5 min, la valeur de VE","−10 min, la valeur de ME","−15 min, en additionnant"],"70 est à mi-chemin entre 45 et 95 : moyenne des corrections."],
 ["La profondeur réelle en un point est égale à :","La sonde plus la hauteur d'eau",["La sonde moins la hauteur d'eau","La hauteur d'eau seule","La sonde plus le marnage"],"Pour une sonde découvrante, on retranche sa cote de la hauteur d'eau."],
@@ -48,7 +48,7 @@ const SERIES = [
 ["Dans le triangle des vitesses, la condition indispensable :","Courant et surface sur la même durée",["Le courant est tracé en dernier","La durée est toujours d'une heure pile","Le courant est perpendiculaire à la route"],"On peut raisonner sur 15 ou 30 min, pourvu que la période soit la même."],
 ["12 milles à 5 nœuds : sur combien d'heures de courant construire ?","3 heures",["2 heures","2 h 24 exactement","6 heures"],"On arrondit à l'heure supérieure, vecteurs mis bout à bout."],
 ["Gribs de courant CMEMS (1/36°, ~3 km) près des côtes :","Moins fins que les atlas SHOM",["Plus fins que tous les atlas","Inutilisables partout","Idéaux pour les passes"],"Pertinents à quelques milles au large ; les effets de site leur échappent."],
-["Effet d'un vent de terre soutenu sur la hauteur d'eau :","Il la fait plutôt baisser",["Il la fait monter","Aucun","Il avance la PM d'une heure"],"Le vent d'afflux, lui, la fait monter."],
+["Effet d'un vent de terre soutenu sur la hauteur d'eau :","Il la fait plutôt baisser",["Il la fait monter","Il n'a aucun effet sur elle","Il avance la PM d'une heure"],"Le vent d'afflux, lui, la fait monter."],
 ["Le flot désigne :","Le courant de marée montante",["Le courant de marée descendante","L'étale de basse mer","La houle de fond"],"Le jusant est le courant de marée descendante."],
 ["L'étale de courant coïncide-t-elle toujours avec la PM ou la BM ?","Non, elle peut être décalée",["Oui, partout sur les côtes","Oui, sauf en Méditerranée","Seulement en vives-eaux"],"D'où l'usage des atlas de courant, indépendamment de la courbe de hauteur."],
 ["Vent contre courant fort dans un raz :","Mer courte, creuse et déferlante",["La mer s'aplatit sous l'effet du courant","Aucun effet notable sur l'état de la mer","La houle s'allonge et devient plus douce"],"On passe les raz à l'étale ou vent et courant dans le même sens."],
@@ -56,8 +56,8 @@ const SERIES = [
 ["Marée semi-diurne : combien de PM par jour lunaire ?","Deux",["Une","Quatre","De 1 à 3"],"Deux PM et deux BM en ~24 h 50 (Atlantique, Manche)."]
 ]},
 {id:"meteo", titre:"Météo marine", desc:"Buys-Ballot, gradient, fronts, nuages, effets de site", q:[
-["Buys-Ballot, hémisphère Nord : face au vent, les basses pressions sont :","À droite",["À gauche","Devant","Derrière"],"BP à droite, HP à gauche, hors effets locaux."],
-["Hémisphère Sud : face au vent, les basses pressions sont :","À gauche",["À droite","Devant","Comme dans l'hémisphère Nord"],"Coriolis s'inverse : tout tourne à l'envers."],
+["Buys-Ballot, hémisphère Nord : face au vent, les basses pressions sont :","À droite",["À gauche","Devant soi","Derrière soi"],"BP à droite, HP à gauche, hors effets locaux."],
+["Hémisphère Sud : face au vent, les basses pressions sont :","À gauche",["À droite","Devant soi","À droite, comme dans l'hémisphère Nord"],"Coriolis s'inverse : tout tourne à l'envers."],
 ["Hémisphère Nord : le vent tourne autour d'une dépression :","Sens inverse des aiguilles",["Dans le sens des aiguilles d'une montre","Radialement vers le centre","Sans sens préférentiel"],"Sens horaire autour des anticyclones."],
 ["À gradient de pression égal, le vent est plus fort :","Aux basses latitudes",["Aux hautes latitudes","Partout pareil","La nuit uniquement"],"Le coefficient dépend de la latitude."],
 ["Manche (50°N) : 5 hPa sur 90 milles ≈ 28 nœuds. À 40°N, environ :","34 nœuds",["23 nœuds","28 nœuds","45 nœuds"],"28 × 1,2 ≈ 34, avant corrections de courbure et de stabilité."],
@@ -78,19 +78,19 @@ const SERIES = [
 ["Les orages d'été se forment en général dans :","Les marais barométriques",["Le centre des anticyclones","Le secteur chaud uniquement","Les dorsales marquées"],"Faible gradient et forte chaleur."],
 ["Après une dorsale, la nouvelle dépression s'annonce par :","Cirrus, pression en baisse",["Cumulonimbus, pression en hausse","Stratocumulus, NW tournant N","Ciel clair, vent faible d'ouest"],"Le ciel clair à vent faible d'ouest, c'est la dorsale elle-même."],
 ["À l'approche d'un anticyclone :","Stratocumulus, pression en hausse, NW tournant N",["Cirrus puis cirrostratus, vent de sud qui forcit","Grains orageux, pression en chute rapide","Pluie continue, vent d'est qui tombe"],"Signature typique de l'arrivée des hautes pressions."],
-["Bordure anticyclonique, bande stratiforme peu épaisse :","À droite, puis à gauche",["À gauche à l'approche, puis calme","Aucun changement de direction","Rafales orageuses et vent tournant"],"Le vent forcit légèrement sous la plaque."],
+["Bordure anticyclonique, bande stratiforme peu épaisse :","Le vent tourne à droite, puis à gauche",["Le vent tourne à gauche, puis tombe","Le vent ne change pas de direction","Des rafales orageuses font tourner le vent"],"Le vent forcit légèrement sous la plaque."],
 ["Les « alizés portugais » d'été sont liés à :","La dépression thermique ibérique ; fin vers août",["L'anticyclone des Açores seul, toute l'année","Une brise de mer nocturne le long de la côte","Les fronts froids qui passent régulièrement"],"Un front froid atlantique peut les interrompre."],
 ["Survente de 10 nœuds par vent d'est à Gibraltar :","Effet local de détroit",["Arrivée d'une dépression","Erreur d'anémomètre","Passage d'un front chaud"],"On distingue effet local et évolution réelle."]
 ]},
 {id:"ripam", titre:"RIPAM, balisage et sécurité", desc:"Règles de barre, feux et marques, signaux de brume, balisage, Division 240", q:[
 ["De nuit, deux feux rouges superposés, sans feux de côté :","Non maître de sa manœuvre, sans erre",["Capacité de manœuvre restreinte","Navire en train de pêcher au chalut","Handicapé par son tirant d'eau"],"Règle 27 a. De jour : deux boules."],
-["Feux rouge-blanc-rouge, de jour boule-bicône-boule :","Capacité restreinte",["Non maître de sa manœuvre","Bateau-pilote","Remorqueur"],"Règle 27 b, sauf déminage."],
+["Feux rouge-blanc-rouge, de jour boule-bicône-boule :","Navire à capacité de manœuvre restreinte",["Navire non maître de sa manœuvre","Bateau-pilote en service","Remorqueur en route"],"Règle 27 b, sauf déminage."],
 ["Un voilier faisant route doit s'écarter de la route :","D'un navire en train de pêcher",["D'un navire à moteur faisant route","D'un plaisancier pêchant à la traîne","D'aucun navire"],"Règle 18 b : non maître, capacité restreinte, pêche."],
 ["Un navire pêchant avec des lignes traînantes est considéré comme :","Un navire de sa catégorie faisant route",["Un navire en train de pêcher","Un navire à capacité de manœuvre restreinte","Un navire non maître de sa manœuvre"],"Règle 26 e : aucun privilège de pêcheur."],
 ["Navire privilégié (règle 17) : quand peut-il manœuvrer seul ?","Dès que l'autre ne manœuvre manifestement pas",["Jamais, il doit garder cap et vitesse","Seulement à moins de 500 m de l'autre","Seulement après un appel VHF resté sans réponse"],"Et il doit manœuvrer si l'abordage ne peut plus être évité par l'autre seul."],
 ["Deux navires à moteur en routes opposées :","Chacun vient sur tribord",["Chacun vient sur bâbord","Le plus petit s'écarte","Celui qui a l'autre à droite s'écarte"],"Règle 14 : passage bâbord sur bâbord."],
 ["Deux navires à moteur dont les routes se croisent :","Celui qui voit l'autre sur tribord s'écarte",["Celui qui voit l'autre sur bâbord s'écarte","Le plus rapide des deux s'écarte","Les deux viennent sur bâbord"],"Règle 15 ; l'autre maintient cap et vitesse."],
-["Couper un DST à la voile :","Cap perpendiculaire au trafic",["Route fond perpendiculaire au trafic","Angle de 45°","Interdit aux voiliers"],"Règle 10 c : c'est le cap qui compte."],
+["Couper un DST à la voile :","Cap perpendiculaire au trafic",["Route fond perpendiculaire au trafic","Cap à 45° du trafic","Aucun : c'est interdit aux voiliers"],"Règle 10 c : c'est le cap qui compte."],
 ["Qui peut utiliser la zone de navigation côtière d'un DST ?","Moins de 20 m, voiliers, pêche",["Tous les navires, sans restriction","Les navires à moteur seulement","Personne, hors cas d'urgence"],"Règle 10 d."],
 ["Par brume, écho radar sur l'avant du travers (non rattrapé). À éviter :","Changer de cap sur bâbord",["Changer de cap sur tribord","Réduire sa vitesse","Stopper le bateau"],"Règle 19 d."],
 ["Signal de brume d'un voilier faisant route :","Prolongé + deux brefs, 2 min",["Un prolongé toutes les 2 min","Deux prolongés toutes les 2 min","Cloche 5 s chaque minute"],"Règle 35 c."],
@@ -98,10 +98,10 @@ const SERIES = [
 ["Secteur couvert par le feu de poupe :","135°",["112,5°","225°","360°"],"Feux de côté : 112,5° chacun ; tête de mât : 225°."],
 ["Portée minimale des feux de côté d'un navire de moins de 12 m :","1 mille",["2 milles","3 milles","5 milles"],"Règle 22 c. Tête de mât et poupe : 2 milles."],
 ["Feux d'un navire en train de pêcher (autre qu'un chalutier) :","Rouge au-dessus de blanc",["Vert au-dessus de blanc","Deux rouges","Rouge-blanc-rouge"],"Le chalutier montre vert au-dessus de blanc."],
-["Navire à moteur de moins de 12 m, feux minimum :","Blanc tout horizon et côtés",["Aucun feu, une lampe torche suffit","Une lampe torche prête à être allumée","Un feu de poupe seul, sans feux de côté"],"Règle 23 d."],
+["Navire à moteur de moins de 12 m, feux minimum :","Un feu blanc tout horizon et des feux de côté",["Aucun feu, une lampe torche suffit","Une lampe torche prête à être allumée","Un feu de poupe seul, sans feux de côté"],"Règle 23 d."],
 ["Rythme d'une cardinale Sud :","6 scintillements + 1 éclat long",["Scintillement continu, sans pause","3 scintillements toutes les 10 s","9 scintillements toutes les 15 s"],"Pendule : Nord 12 h, Est 3, Sud 6, Ouest 9."],
 ["Couleurs d'une cardinale Ouest, de bas en haut :","Jaune, noir, jaune",["Jaune puis noir","Noir puis jaune","Noir, jaune, noir"],"Le noir est du côté des pointes des cônes."],
-["Une cardinale Nord signifie :","Les eaux saines sont au nord",["Le danger est au nord","Le chenal part vers le nord","On passe indifféremment"],"On passe dans le nord de la marque."],
+["Une cardinale Nord signifie :","Les eaux saines sont au nord",["Le danger est au nord","Le chenal part vers le nord","On peut passer d'un côté comme de l'autre"],"On passe dans le nord de la marque."],
 ["Marque de danger isolé :","Noir-rouge-noir, deux boules, Fl(2)",["Bandes verticales rouges et blanches, une boule","Jaune avec voyant en croix, feu jaune","Bandes verticales bleues et jaunes, croix"],"On passe de part et d'autre, à bonne distance."],
 ["Bandes verticales bleues et jaunes en nombre égal :","Épave nouvelle",["Marque spéciale permanente","Limite de zone de baignade","Zone d'exercices militaires"],"Marque AISM de 2006."],
 ["Bouée d'eaux saines (bandes verticales rouges et blanches) :","On la laisse d'un côté ou de l'autre",["On la laisse toujours à tribord","Elle signale un danger juste dessous","Elle délimite une zone interdite"],"Si elle sépare deux sens de circulation, on la laisse à bâbord."],
@@ -138,7 +138,7 @@ const SERIES = [
 ["Canaux réservés aux communications de navire à navire :","6, 8, 72, 77",["16 et 70, canaux de veille","9 et 12, canaux de port","1 à 5, canaux libres"],"On appelle sur le 16 puis on bascule sur l'un d'eux."],
 ["Portée VHF de bateau à bateau, antennes en tête de mât :","10 à 15 milles",["2 à 3 milles","30 à 50 milles","100 milles"],"Propagation en vue directe ; stations côtières : 30 à 50 milles."],
 ["Réglage du squelch :","Sur le 16, jusqu'au souffle, puis juste en arrière",["Au maximum en permanence, pour tout entendre","Au minimum en permanence, pour éviter le bruit","Sur le 70 uniquement, canal numérique"],"On supprime le bruit de fond sans perdre en sensibilité."],
-["Puissance de la VHF au port ou en communication proche :","Faible (1 W)",["Forte (25 W)","Peu importe","Toujours la plus forte possible"],"Économise la batterie et ne brouille pas les stations éloignées."],
+["Puissance de la VHF au port ou en communication proche :","Faible (1 W)",["Forte (25 W)","N'importe laquelle, cela ne change rien","Toujours la plus forte possible"],"Économise la batterie et ne brouille pas les stations éloignées."],
 ["Le MMSI est :","Un code à 9 chiffres",["Un indicatif radio à 4 lettres","Le numéro de coque du bateau","Le numéro du canal de veille"],"Indispensable pour qu'une VHF ASN transmette identité et position."],
 ["Pour utiliser une VHF hors des eaux françaises, il faut :","Une personne titulaire du CRR",["Le permis côtier seulement","Aucune formalité particulière","Un abonnement auprès du CROSS"],"Dans les eaux françaises, le permis plaisance suffit ; à l'étranger, le CRR reste exigé."],
 ["Numéro court du CROSS depuis un téléphone mobile :","196",["112","15","1616"],"16 à Papeete et Nouméa."],
@@ -148,13 +148,13 @@ const SERIES = [
 ["Homme à la mer : priorité absolue selon les Glénans ?","Garder le contact",["Affaler toutes les voiles","Démarrer le moteur","Appeler le CROSS avant tout"],"La méthode Quick Stop vise un arrêt rapide près de la victime."],
 ["Personne récupérée en hypothermie :","L'allonger et le réchauffer sans friction",["Le frictionner vigoureusement","Lui donner un alcool fort","Le plonger dans un bain chaud"],"Sécher sans frotter et l'envelopper de plusieurs couches."],
 ["Radeau stocké en plein air (rouf, balcon) :","En conteneur rigide",["En sac souple","Sans protection","Uniquement sous le pont"],"Le sac est réservé au coffre de cockpit."],
-["Armement de survie « plus de 24 heures » : eau prévue","1 litre par personne",["0,5 litre au total","5 litres par personne","Aucune"],"Avec 2 400 calories et trousse de premier secours."],
+["Armement de survie « plus de 24 heures » : eau prévue","1 litre par personne",["0,5 litre pour tout l'équipage","5 litres par personne","Aucune eau prévue"],"Avec 2 400 calories et trousse de premier secours."],
 ["Selon les RSO, le radeau doit pouvoir être mis à l'eau en moins de :","15 secondes",["2 minutes","5 minutes","1 minute"],"Il doit rester accessible en toutes circonstances."],
 ["Après un appel de détresse ASN acquitté, on :","On passe sur le 16 et on répète en phonie",["On éteint la VHF pour garder la batterie","On reste sur le 70 en attendant","On attend sans rien faire d'autre"],"Le contact vocal s'établit alors avec les secours."],
 ["Le téléphone portable en mer :","Est utile près des côtes",["Remplace la VHF partout","Est interdit en navigation","Fonctionne partout au large"],"La VHF reste l'outil privilégié en côtier."]
 ]},
 {id:"mouillage", titre:"Mouillage et gréement", desc:"Ligne de mouillage, techniques, réglage du mât", q:[
-["Longueur minimale du mouillage préconisée par une ancienne réglementation :","5 fois la longueur du bateau",["2 fois la longueur","10 fois la hauteur d'eau","30 mètres quel que soit le bateau"],"C'est un minimum, surtout en mer à marée."],
+["Longueur minimale du mouillage préconisée par une ancienne réglementation :","5 fois la longueur du bateau",["2 fois la longueur du bateau","10 fois la hauteur d'eau","30 mètres, quel que soit le bateau"],"C'est un minimum, surtout en mer à marée."],
 ["Une ancre chasse quand :","La traction n'est plus horizontale",["La chaîne est trop lourde pour l'ancre","Le fond est de sable fin","Le vent tourne de plus de 45°"],"Il faut assez de longueur pour que la chaîne tire à plat."],
 ["La tenue d'une ancre dépend surtout de :","Sa géométrie",["Son poids seul","Sa couleur","Son matériau"],"C'est son dessin qui la fait s'enfoncer comme un soc."],
 ["Défaut principal des ancres plates :","Elles décrochent sous forte charge",["Elles sont trop lourdes","Elles ne crochent jamais dans le sable","Elles abîment le davier"],"Certaines (FOB HP, Fortress) rivalisent pourtant avec les charrues."],
@@ -171,9 +171,9 @@ const SERIES = [
 ["La « maîtresse ancre » est :","L'ancre la plus lourde, pour le grand voyage",["L'ancre plus légère de l'annexe","L'ancre principale du mouillage léger","L'ancre d'embossage mouillée par l'arrière"],"Stockée dans les fonds."],
 ["Réglage au port d'un mât en tête (Z-Spars) : tension des galhaubans et bas-haubans","15 % de la charge de rupture",["5 % de la charge de rupture","50 % de la charge de rupture","À la main, au jugé"],"Le pataras est porté à 20 %."],
 ["Réglage sous voiles : conditions recommandées","15 à 18 nœuds, environ 20° de gîte",["Par calme plat, mât sans charge","Au-delà de 30 nœuds, sous charge maximale","Au moteur, sans voiles, mer plate"],"On retend côté sous le vent (ridoirs non chargés), en comptant les tours."],
-["Pré-cintrage juste mesure d'un mât :","Un demi-profil du mât",["Deux profils","Aucun pré-cintrage","10 cm quel que soit le mât"],"Au-delà, le mât travaille moins bien en compression."],
+["Pré-cintrage juste mesure d'un mât :","Un demi-profil du mât",["Deux profils du mât","Aucun pré-cintrage","10 cm, quel que soit le mât"],"Au-delà, le mât travaille moins bien en compression."],
 ["Pourquoi le Dyneema est-il impropre au haubanage latéral ?","Le fluage sous charge constante",["Il casse au soleil en quelques mois","Il est trop lourd pour la tête de mât","Il conduit l'électricité"],"D'autres fibres haut module conviennent."],
-["Haubans ou bas-haubans : lesquels supportent le plus de tension ?","Les bas-haubans",["Les galhaubans","Les deux pareil","L'étai seul"],"Leurs caractéristiques et fixations doivent en tenir compte."]
+["Haubans ou bas-haubans : lesquels supportent le plus de tension ?","Les bas-haubans",["Les galhaubans","Les deux, autant l'un que l'autre","L'étai seul"],"Leurs caractéristiques et fixations doivent en tenir compte."]
 ]},
 {id:"anticol", titre:"Anticollision : veille, AIS, radar", desc:"Relèvements, AIS, radar, signaux sonores de manœuvre", q:[
 ["Il y a risque de collision quand le relèvement d'un navire :","Reste constant",["Augmente rapidement","Diminue rapidement","Varie de 90° ou plus"],"Le compas de relèvement est l'outil le plus précis."],
@@ -192,9 +192,9 @@ const SERIES = [
 ["Récepteur AIS seul, transpondeur classe B :","Le récepteur voit sans être vu ; le transpondeur voit et est vu",["Les deux émettent et reçoivent","Les deux reçoivent seulement","Le récepteur émet, le transpondeur reçoit"],"L'AIS ne dispense jamais de la veille visuelle et auditive."],
 ["Qui doit obligatoirement émettre en AIS ?","300 tonneaux, passagers, pêche",["Tous les voiliers de plus de 12 m","Les plaisanciers en navigation hauturière","Tous les bateaux de pêche, sans exception"],"Plaisance et pêche de moins de 15 m n'émettent pas forcément."],
 ["Contacter un cargo identifié à l'AIS :","L'appeler par son nom sur le 16",["Lancer un MAYDAY sur le canal 16","L'appeler sur le canal 70 en phonie","Émettre cinq sons brefs au sifflet"],"Ou par message ASN si la VHF est couplée."],
-["Un son bref au sifflet signifie :","Je viens sur tribord",["Je viens sur bâbord","Je bats en arrière","Danger"],"Deux brefs : bâbord ; trois brefs : je bats en arrière."],
+["Un son bref au sifflet signifie :","Je viens sur tribord",["Je viens sur bâbord","Je bats en arrière","Il y a un danger devant"],"Deux brefs : bâbord ; trois brefs : je bats en arrière."],
 ["Au moins cinq sons brefs et rapides :","Doute sur l'autre",["Je viens sur tribord","Homme à la mer à bord","Je suis au mouillage ici"],"Signal d'avertissement de la règle 34 d."],
 ["Dans un chenal, deux sons longs suivis d'un bref :","Je compte vous rattraper sur tribord",["Je compte vous rattraper sur bâbord","Vous pouvez me dépasser","J'approche d'un coude"],"Deux longs + deux brefs : sur bâbord. Long-bref-long-bref : vous pouvez me dépasser."],
-["À l'approche d'un coude d'un chenal, on émet :","Un son prolongé",["Trois sons brefs","Cinq sons brefs","Rien"],"Le navire caché répond par un son prolongé."]
+["À l'approche d'un coude d'un chenal, on émet :","Un son prolongé",["Trois sons brefs","Cinq sons brefs","Aucun signal"],"Le navire caché répond par un son prolongé."]
 ]}
 ];
