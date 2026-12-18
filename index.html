@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--sea:#0e4a5c;--sea2:light-dark(#e3eef1,#12313b);--bg:light-dark(#ffffff,#0a1d24);--ink:light-dark(#102a33,#e6f1f4);--mute:light-dark(#4d6770,#9db6bd);--line:light-dark(#cfdfe4,#24464f);--red:#d62839;--green:#1d8f52;--card:light-dark(#ffffff,#0f2a33)}
+:root{color-scheme:light dark;--flash:#ffc61a;--flash-ink:#1a1300;--c:#0e4a5c;--sea:#0e4a5c;--sea2:light-dark(#e3eef1,#12313b);--bg:light-dark(#ffffff,#0a1d24);--ink:light-dark(#102a33,#e6f1f4);--mute:light-dark(#4d6770,#9db6bd);--line:light-dark(#cfdfe4,#24464f);--red:#d62839;--green:#1d8f52;--card:light-dark(#ffffff,#0f2a33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -58,11 +58,12 @@ header svg{position:absolute;right:-20px;bottom:-6px;width:min(46vw,380px);heigh
 #accueil{padding:8px 0 40px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
 .serie{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:0;overflow:hidden;min-height:170px}
-.serie:hover{border-color:var(--sea)}
-.serie .bande{display:flex;align-items:baseline;gap:10px;background:var(--sea2);padding:12px 16px}
-.serie .num{font:700 30px/1 "Barlow Semi Condensed",sans-serif;color:var(--sea)}
-:root[data-theme=dark] .serie .num{color:#7cc4d6}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .serie .num{color:#7cc4d6}}
+.serie{border-top:5px solid var(--c)}
+.serie:hover{border-color:var(--c);box-shadow:0 4px 14px color-mix(in srgb,var(--c) 25%,transparent)}
+.serie .bande{display:flex;align-items:baseline;gap:10px;background:color-mix(in srgb,var(--c) 14%,var(--card));padding:12px 16px}
+.serie .num{font:700 30px/1 "Barlow Semi Condensed",sans-serif;color:var(--c)}
+:root[data-theme=dark] .serie .num{color:color-mix(in srgb,var(--c) 70%,#fff)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .serie .num{color:color-mix(in srgb,var(--c) 70%,#fff)}}
 .serie h3{font-size:21px}
 .serie .corps{padding:10px 16px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .serie .desc{color:var(--mute);font-size:15px}
@@ -71,15 +72,18 @@ header svg{position:absolute;right:-20px;bottom:-6px;width:min(46vw,380px);heigh
 .note{color:var(--mute);font-size:14px;margin-top:22px}
 .niveaux{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .niveaux a{flex:1 1 0;min-width:0;text-align:center;padding:12px 4px;min-height:46px;border:2px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font:600 clamp(15px,4.2vw,18px)/1.2 "Barlow Semi Condensed",sans-serif}
-.niveaux a.actif{background:var(--sea);border-color:var(--sea);color:#fff}
-.entrainement{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:22px;padding:18px 20px;border-radius:12px;background:var(--sea2)}
-.entrainement h2{font-size:24px}.entrainement p{margin:4px 0 0;color:var(--mute)}.entrainement .actions{margin:0}
+.niveaux a{--n:#19b36b}.niveaux a[href="#intermediaire"]{--n:#ff8a1f}.niveaux a[href="#expert"]{--n:#e5245e}
+.niveaux a{border-color:color-mix(in srgb,var(--n) 55%,var(--line))}
+.niveaux a.actif{background:var(--n);border-color:var(--n);color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--n) 40%,transparent)}
+.entrainement{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:22px;padding:18px 20px;border-radius:12px;background:linear-gradient(120deg,#0e4a5c,#1e88e5 60%,#7c4dff);color:#fff}
+.entrainement h2{font-size:24px}.entrainement p{margin:4px 0 0;color:#dceef7}.entrainement .btn.sec{color:#fff;border-color:#ffffff99}.entrainement .actions{margin:0}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
-.theme{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:28px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--sea)}
+.theme{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:28px 0 12px;padding-bottom:6px;border-bottom:4px solid var(--c)}
+.theme h2::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:10px;vertical-align:middle}
 .theme h2{font-size:24px}
-.mix{color:var(--sea);font-weight:600;text-decoration:none;padding:10px 0}
-:root[data-theme=dark] .mix{color:#7cc4d6}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mix{color:#7cc4d6}}
+.mix{color:var(--c);font-weight:700;text-decoration:none;padding:10px 0}
+:root[data-theme=dark] .mix{color:color-mix(in srgb,var(--c) 70%,#fff)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mix{color:color-mix(in srgb,var(--c) 70%,#fff)}}
 .source{margin:0 0 6px;color:var(--mute);font-size:14px}
 </style>
 <main class="wrap">
@@ -90,26 +94,28 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
 <style>
 #quiz{padding:24px 0 48px;display:none}
+.haut h2{border-left:6px solid var(--c);padding-left:12px}
 .haut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .haut h2{font-size:clamp(24px,4vw,32px)}
 .retour{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:10px 14px;min-height:44px}
 .prog{height:6px;background:var(--sea2);border-radius:3px;overflow:hidden;margin-bottom:6px}
-.prog div{height:100%;background:var(--sea);width:0;transition:width .25s}
+.prog div{height:100%;background:var(--c);width:0;transition:width .25s}
 .compte{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:18px}
 .enonce{font-size:clamp(19px,2.6vw,23px);font-weight:600;margin:0 0 16px;line-height:1.35}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:17px}
-.opt:hover:not(:disabled){border-color:var(--sea)}
+.opt:hover:not(:disabled){border-color:var(--c)}
 .opt .pastille{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700}
 .opt.bon{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--card))}
 .opt.bon .pastille{background:var(--green);border-color:var(--green);color:#fff}
 .opt.faux{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
 .opt.faux .pastille{background:var(--red);border-color:var(--red);color:#fff}
 .opt:disabled{cursor:default}
-.expli{margin-top:16px;padding:14px 16px;border-left:5px solid var(--sea);background:var(--sea2);border-radius:0 8px 8px 0}
+.expli{margin-top:16px;padding:14px 16px;border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--card));border-radius:0 8px 8px 0}
 .expli b{display:block;margin-bottom:4px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{border:0;border-radius:8px;padding:12px 20px;min-height:46px;background:var(--sea);color:#fff;font-weight:600}
+.btn{border:0;border-radius:8px;padding:12px 20px;min-height:46px;background:var(--flash);color:var(--flash-ink);font-weight:700;box-shadow:0 3px 0 #c99500}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #c99500}
 .btn.sec{background:none;border:1px solid var(--line);color:var(--ink)}
 </style>
 <section id="quiz">
@@ -121,7 +127,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <style>
 .res{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:22px}
 @media(max-width:600px){.res{grid-template-columns:1fr}}
-.score{background:var(--sea);color:#fff;border-radius:12px;padding:22px;text-align:center}
+.score{background:var(--sc,var(--sea));color:#fff;border-radius:12px;padding:22px;text-align:center}
 .score b{display:block;font:700 56px/1 "Barlow Semi Condensed",sans-serif}
 .erreurs{display:grid;gap:12px;margin-top:10px}
 .err{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card)}
@@ -161,7 +167,7 @@ function accueil(n0) {
   const best = lire('quizNavBest') || {};
   let n = 0;
   const carte = s => { n++; return `
-    <button class="serie" data-id="${s.id}">
+    <button class="serie" data-id="${s.id}" style="--c:${couleurSerie(s)}">
       <span class="bande"><span class="num">${n}</span><h3>${esc(s.titre)}</h3></span>
       <span class="corps"><span class="desc">${esc(s.desc)}</span>
       <span class="meta"><span>${s.q.length} questions · #${s.id}</span>${best[s.id] != null ? `<span class="best">Meilleur : ${best[s.id]}/${s.q.length}</span>` : ''}</span></span>
@@ -178,16 +184,22 @@ function accueil(n0) {
     <div class="actions"><a class="btn" href="#melange-20-${n0}">20 questions</a>${nbQ >= 40 ? `<a class="btn sec" href="#melange-40-${n0}">40 questions</a>` : ''}</div></div>` +
     groupes.filter(g => g.series.length).map(g => {
       const i = THEMES.findIndex(t => t.nom === g.nom);
-      return `<div class="theme"><h2>${esc(g.nom)}</h2>${i > -1 ? `<a class="mix" href="#mix-${i + 1}-${n0}">Mélanger ce thème</a>` : ''}</div><div class="grid">${g.series.map(carte).join('')}</div>`;
+      const c = couleurTheme(i);
+      return `<div class="theme" style="--c:${c}"><h2>${esc(g.nom)}</h2>${i > -1 ? `<a class="mix" href="#mix-${i + 1}-${n0}">Mélanger ce thème</a>` : ''}</div><div class="grid" style="--c:${c}">${g.series.map(carte).join('')}</div>`;
     }).join('');
   $('accueil').style.display = ''; $('quiz').style.display = 'none';
 }
 
+const COULEURS = ['#1e88e5','#00a6a6','#7c4dff','#e53935','#fb8c00','#d81b60','#43a047','#3949ab','#e09100','#8d6e63','#546e7a'];
+const couleurTheme = i => i > -1 ? COULEURS[i % COULEURS.length] : '#0e4a5c';
+const couleurSerie = s => couleurTheme(THEMES.findIndex(t => t.ids.includes(s.id)));
 let S = null, ordre = [], idx = 0, ok = 0, fautes = [], opts = [];
 
 function demarrer(serie, liste) {
   S = serie; ordre = melange(liste || serie.q.map((_, i) => i)); idx = 0; ok = 0; fautes = [];
   $('qTitre').textContent = serie.titre;
+  const mx = /^mix-(\d+)/.exec(serie.id || '');
+  $('quiz').style.setProperty('--c', mx ? couleurTheme(+mx[1] - 1) : serie.virtuel ? '#ff8a1f' : couleurSerie(serie));
   $('accueil').style.display = 'none'; $('quiz').style.display = 'block';
   question(); scrollTo(0, 0);
 }
@@ -220,7 +232,7 @@ function resultat() {
   const pct = Math.round(ok / n * 100);
   const mot = pct >= 90 ? 'Prêt à larguer les amarres.' : pct >= 70 ? 'Solide, quelques points à revoir.' : pct >= 50 ? 'Bonne base, à retravailler.' : 'À reprendre avec le Cours sous la main.';
   $('qZone').innerHTML = `
-    <div class="res"><div class="score"><b>${ok}/${n}</b>${pct} %</div><div><h2 style="font-size:26px">${mot}</h2>
+    <div class="res"><div class="score" style="--sc:${pct >= 80 ? '#1d8f52' : pct >= 50 ? '#ff8a1f' : '#d62839'}"><b>${ok}/${n}</b>${pct} %</div><div><h2 style="font-size:26px">${mot}</h2>
     <div class="actions"><button class="btn" id="rejouer">Recommencer la série</button>${fautes.length ? `<button class="btn sec" id="revoir">Refaire mes ${fautes.length} erreur${fautes.length > 1 ? 's' : ''}</button>` : ''}<button class="btn sec" id="autre">Autre série</button></div></div></div>
     ${fautes.length ? `<h3 style="font-size:22px">À revoir</h3><div class="erreurs">${fautes.map(f => { const q = S.q[f.q]; return `<div class="err"><p><b>${esc(q[0])}</b></p><p class="x">${esc(f.choix)}</p><p class="v">${esc(q[1])}</p><p class="e">${esc(q[3])}</p></div>`; }).join('')}</div>` : ''}`;
   scrollTo(0, 0);
