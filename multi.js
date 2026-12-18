@@ -230,7 +230,7 @@ window.Multi = (() => {
     try { await charger(PEER_JS); } catch (e) { return erreur('Impossible de charger le module de jeu à plusieurs. Vérifie le réseau.'); }
     code = c; hote = false;
     peer = new Peer(window.NQ_PEER_OPTS || {});
-    const delai = setTimeout(() => { if (!connHote || !connHote.open) erreur(`Partie ${c} introuvable. Vérifie le code, et que l'animateur a bien l'écran de la partie ouvert.`); }, 15000);
+    const delai = setTimeout(() => { if (!connHote || !connHote.open) erreur(`Liaison impossible avec la partie ${c}. Vérifie que l'animateur a bien l'écran de la partie ouvert. Si oui, le réseau bloque la liaison directe : essaie avec le même Wi-Fi ou un partage de connexion.`); }, 15000);
     peer.on('error', err => { clearTimeout(delai); if (fini) return; erreur(err.type === 'peer-unavailable' ? `Partie ${c} introuvable. Vérifie le code.` : 'Connexion impossible (' + (err.type || 'erreur') + ').'); });
     peer.on('open', () => {
       connHote = peer.connect(PREFIXE + c.toLowerCase(), { reliable: true });
