@@ -236,7 +236,7 @@ ajouterNiveau("debutant", [
 ["La navigation « semi-hauturière » va jusqu'à :","60 milles",["20 milles","6 milles","200 milles"],"Au-delà : navigation hauturière."],
 ["Le matériel de sécurité obligatoire :","Dépend de la distance à un abri",["Dépend de la taille du bateau seulement","Est le même pour tous","Dépend du nombre de personnes seulement"],"Basique, côtier, semi-hauturier, hauturier."],
 ["Un gilet ou une brassière à bord :","Un par personne embarquée",["Un pour deux personnes","Un pour chaque enfant seulement","Un pour l'équipier de quart"],"Adapté à la taille de chacun."],
-["Utiliser une VHF à bord demande :","Un certificat radio et une licence",["Le permis côtier, sans licence","Rien pour une VHF fixe","Un abonnement satellite"],"Des formations simples existent."],
+["Dans les eaux françaises, utiliser une VHF demande :","Le permis côtier ou le CRR",["Le CRR, même avec le permis","Rien, aucune formation","Un abonnement auprès du CROSS"],"Avec le permis plaisance, le CRR n'est plus exigé dans les eaux françaises ; il le reste au-delà."],
 ["Le responsable du bateau en mer est :","Le chef de bord",["Le propriétaire, même absent","Le barreur du moment","L'équipier le plus âgé"],"Même s'il n'est pas le propriétaire."],
 ["Porter assistance à un bateau en détresse :","Obligatoire, sans se mettre en danger",["Facultatif, selon le chef de bord","Obligatoire, même au risque de sa vie","Réservé aux professionnels"],"Le sens marin, c'est aussi la solidarité."],
 ["Jeter ses déchets à la mer :","Est interdit pour les plastiques et polluant pour le reste",["Autorisé au-delà de 3 milles","Autorisé pour les déchets biodégradables uniquement","Autorisé pour les plastiques au-delà de 12 milles"],"On garde ses déchets à bord."],
