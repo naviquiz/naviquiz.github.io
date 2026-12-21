@@ -210,6 +210,11 @@ header h1 a{background:linear-gradient(90deg,#fff 0%,#fff 40%,#ffd75e 50%,#fff 6
 .opt:disabled{cursor:default}
 .expli{margin-top:16px;padding:14px 16px;border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--card));border-radius:0 8px 8px 0}
 .expli b{display:block;margin-bottom:4px}
+.expli-plus{margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.expli-plus p{margin:0;line-height:1.5}
+.schema{margin:12px 0 0;padding:10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.schema figcaption{font-weight:700;font-size:14px;margin-bottom:6px}
+.schema svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;font-family:inherit}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .btn{border:0;border-radius:8px;padding:12px 20px;min-height:46px;background:var(--flash);color:var(--flash-ink);font-weight:700;box-shadow:0 3px 0 #c99500}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #c99500}
@@ -246,6 +251,7 @@ header h1 a{background:linear-gradient(90deg,#fff 0%,#fff 40%,#ffd75e 50%,#fff 6
 <script src="data9.js"></script>
 <script src="data10.js"></script>
 <script src="data11.js"></script>
+<script src="explis.js"></script>
 <script src="multi.js"></script>
 <script>
 {
@@ -255,6 +261,7 @@ const melange = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const lire = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
+SERIES.forEach(s => s.q.forEach((q, i) => { q.k = s.id + ':' + i; }));
 const total = SERIES.reduce((n, s) => n + s.q.length, 0);
 const NIVEAUX = [{id:'debutant', nom:'Débutant'}, {id:'intermediaire', nom:'Intermédiaire'}, {id:'expert', nom:'Expert'}];
 const niv = s => s.niveau || 'intermediaire';
@@ -332,13 +339,20 @@ function question() {
     <div id="suite"></div></div>`;
 }
 
+function expliPlus(k) {
+  const e = typeof EXPLI !== 'undefined' && EXPLI[k]; if (!e) return '';
+  const sc = e.s && SCHEMAS[e.s];
+  return `<div class="expli-plus"><p>${esc(e.t)}</p>${sc ? `<figure class="schema"><figcaption>${esc(sc.titre)}</figcaption>${sc.svg}</figure>` : ''}</div>`;
+}
+window.expliPlus = expliPlus;
+
 function repondre(i) {
   const q = S.q[ordre[idx]], juste = opts[i] === q[1];
   document.querySelectorAll('.opt').forEach((b, k) => { b.disabled = true; if (opts[k] === q[1]) b.classList.add('bon'); else if (k === i) b.classList.add('faux'); });
   if (juste) { ok++; suite++; } else { fautes.push({ q: ordre[idx], choix: opts[i] }); suite = 0; }
   effetReponse(juste, i);
   const dernier = idx === ordre.length - 1;
-  $('suite').innerHTML = `<div class="expli"><b>${juste ? 'Bonne réponse.' : 'Pas tout à fait.'}</b>${esc(q[3])}</div>
+  $('suite').innerHTML = `<div class="expli"><b>${juste ? 'Bonne réponse.' : 'Pas tout à fait.'}</b>${esc(q[3])}${expliPlus(q.k)}</div>
     <div class="actions"><button class="btn" id="suivant">${dernier ? 'Voir le résultat' : 'Question suivante →'}</button></div>`;
   $('suivant').focus();
 }
@@ -403,7 +417,7 @@ function confettis() {
 
 // Série virtuelle : questions tirées au hasard dans plusieurs séries
 function tirage(series, n, titre, id) {
-  const toutes = series.flatMap(s => s.q.map(q => [...q.slice(0, 4), s.titre]));
+  const toutes = series.flatMap(s => s.q.map(q => Object.assign([...q.slice(0, 4), s.titre], { k: q.k })));
   return { id, titre, virtuel: true, q: melange(toutes).slice(0, n) };
 }
 function route() {

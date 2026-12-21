@@ -163,7 +163,7 @@ window.Multi = (() => {
 
   function lancer() {
     const series = NQ.SERIES.filter(s => NQ.niv(s) === reglages.niveau);
-    const toutes = series.flatMap(s => s.q.map(q => ({ enonce: q[0], bonne: q[1], faux: q[2], expli: q[3], theme: s.titre })));
+    const toutes = series.flatMap(s => s.q.map(q => ({ enonce: q[0], bonne: q[1], faux: q[2], expli: q[3], theme: s.titre, k: q.k })));
     const questions = NQ.melange(toutes).slice(0, reglages.n).map(q => {
       const opts = NQ.melange([q.bonne, ...q.faux]);
       return { ...q, opts, bonneIdx: opts.indexOf(q.bonne) };
@@ -208,10 +208,10 @@ window.Multi = (() => {
     const dernier = partie.i === partie.questions.length - 1;
     conns.forEach((c, id) => {
       const r = gains.get(id); if (!r) return;
-      envoyer(c, { t: 'rev', i: partie.i, bonne: q.bonneIdx, expli: q.expli, ...r, score: joueurs.get(id).score, rang: cl.findIndex(x => x.id === id) + 1, nb: cl.length, top, dernier });
+      envoyer(c, { t: 'rev', i: partie.i, bonne: q.bonneIdx, expli: q.expli, k: q.k, ...r, score: joueurs.get(id).score, rang: cl.findIndex(x => x.id === id) + 1, nb: cl.length, top, dernier });
     });
     const moi = gains.get('hote');
-    afficherRevelation({ bonne: q.bonneIdx, expli: q.expli, ...moi, score: joueurs.get('hote').score, rang: cl.findIndex(x => x.id === 'hote') + 1, nb: cl.length, top, dernier });
+    afficherRevelation({ bonne: q.bonneIdx, expli: q.expli, k: q.k, ...moi, score: joueurs.get('hote').score, rang: cl.findIndex(x => x.id === 'hote') + 1, nb: cl.length, top, dernier });
   }
   function terminer() {
     const cl = classement().map(x => ({ nom: x.nom, score: x.score }));
@@ -303,7 +303,7 @@ window.Multi = (() => {
     const suite = hote ? `<div class="actions"><button class="btn" id="mSuivante">${r.dernier ? 'Voir le classement final' : 'Question suivante →'}</button></div>`
       : `<p class="m-aide">${r.dernier ? 'Classement final dans un instant…' : "L'animateur lance la question suivante…"}</p>`;
     $('mSuite').innerHTML = `
-      <div class="expli"><b>${titre}</b>${esc(r.expli)}</div>
+      <div class="expli"><b>${titre}</b>${esc(r.expli)}${window.expliPlus ? window.expliPlus(r.k) : ''}</div>
       <div class="m-carte m-score"><p>Ton score : <b>${r.score}</b> · ${r.rang}<sup>${r.rang === 1 ? 'er' : 'e'}</sup> sur ${r.nb}</p><ol class="m-classement">${top}</ol></div>
       ${suite}`;
   }
